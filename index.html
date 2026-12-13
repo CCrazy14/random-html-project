@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>CHAOS.EXE</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101020;
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.4s;
+}
+
+.container {
+    padding: 40px;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 55px;
+    color: #a78bfa;
+    text-shadow: 0 0 25px #8b5cf6;
+}
+
+#message {
+    font-size: 22px;
+    margin: 35px 0;
+    min-height: 55px;
+}
+
+button {
+    border: none;
+    padding: 16px 25px;
+    margin: 8px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #8b5cf6;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #a78bfa;
+}
+
+#score {
+    font-size: 25px;
+    color: #4ade80;
+}
+
+.secret {
+    background: #ef4444;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CHAOS.EXE</h1>
+
+    <p>Welcome to the most unnecessary website ever created.</p>
+
+    <h2 id="score">Score: 0</h2>
+
+    <div id="message">
+        Press the button. What could go wrong?
+    </div>
+
+    <button onclick="chaos()">DO SOMETHING</button>
+
+    <button onclick="changeColor()">CHANGE REALITY</button>
+
+    <button onclick="spin()">SPIN</button>
+
+    <br><br>
+
+    <button class="secret" onclick="secret()">
+        DO NOT PRESS
+    </button>
+
+</div>
+
+<script>
+
+let score = 0;
+
+const messages = [
+    "A wild potato appeared.",
+    "Your computer is now 3% cooler.",
+    "Congratulations. You did absolutely nothing.",
+    "A duck has challenged you to a duel.",
+    "ERROR 404: Brain not found.",
+    "You have unlocked absolutely nothing.",
+    "The government has been notified.",
+    "Somewhere, a fish is disappointed.",
+    "You are now legally a toaster.",
+    "Windows has left the chat.",
+    "The button is getting suspicious.",
+    "You just wasted valuable internet."
+];
+
+function chaos() {
+    let random = Math.floor(Math.random() * messages.length);
+
+    document.getElementById("message").innerText =
+        messages[random];
+
+    score += Math.floor(Math.random() * 100) + 1;
+
+    document.getElementById("score").innerText =
+        "Score: " + score;
+}
+
+function changeColor() {
+    let colors = [
+        "#101020",
+        "#38145c",
+        "#064e3b",
+        "#7f1d1d",
+        "#164e63",
+        "#713f12",
+        "#312e81"
+    ];
+
+    document.body.style.background =
+        colors[Math.floor(Math.random() * colors.length)];
+}
+
+function spin() {
+    document.querySelector(".container").classList.add("spin");
+
+    setTimeout(() => {
+        document.querySelector(".container").classList.remove("spin");
+    }, 1000);
+}
+
+function secret() {
+    document.getElementById("message").innerText =
+        "WHY DID YOU PRESS IT 💀";
+
+    document.body.style.background = "#ff0000";
+
+    score += 1000;
+
+    document.getElementById("score").innerText =
+        "Score: " + score;
+}
+
+</script>
+
+</body>
+</html>
